@@ -6,7 +6,7 @@
 ![HuggingFace](https://img.shields.io/badge/Transformers-Bangla--BERT--Base-yellow)
 ![Test Accuracy](https://img.shields.io/badge/Test%20Accuracy-93.33%25-success)
 
-**Prakriti Pulse** is a deep learning framework that classifies Rabindranath Tagore's *Prakriti Parjaay* (Nature Phase) lyrics into the six traditional Bengali seasons: **গ্রীষ্ম (Summer)**, **বর্ষা (Monsoon)**, **শরৎ (Autumn)**, **হেমন্ত (Late Autumn)**, **শীত (Winter)**, and **বসন্ত (Spring)**.
+**Prakriti Pulse** is a deep learning framework designed to classify Rabindranath Tagore's *Prakriti Parjaay* (Nature Phase) lyrics into the six traditional Bengali seasons: **গ্রীষ্ম (Summer)**, **বর্ষা (Monsoon)**, **শরৎ (Autumn)**, **হেমন্ত (Late Autumn)**, **শীত (Winter)**, and **বসন্ত (Spring)**.
 
 Published in the *2026 International Conference on Computing, Intelligence, and Applications (CIACON)*  
 **DOI:** `10.1109/CIACON70148.2026.11689178`
@@ -17,17 +17,17 @@ Published in the *2026 International Conference on Computing, Intelligence, and 
 
 | File | Description |
 | :--- | :--- |
-| `RABINDRA_SANGEET_HYBRID_BERT.ipynb` | Full Google Colab notebook covering data augmentation, preprocessing, model training, evaluation, and inference |
-| `final merged dataset (600).xlsx` | Balanced 600-sample dataset (100 lyrics per season) after back-translation augmentation and downsampling |
+| `RABINDRA_SANGEET_HYBRID_BERT.ipynb` | Complete Google Colab notebook covering data augmentation, preprocessing, model training, evaluation, and inference |
+| `final merged dataset (600).xlsx` | Balanced 600-sample dataset (100 lyrics per season) obtained after back-translation augmentation and downsampling |
 | `train_dataset (1).xlsx` | Training split (70% — 420 samples) |
 | `validation_dataset.xlsx` | Validation split (15% — 90 samples) |
 | `test_dataset.xlsx` | Testing split (15% — 90 samples) |
 
 ---
 
-## Dataset & Augmentation
+## Dataset and Augmentation
 
-Original lyrics were sourced from Tagore Web (*Prakriti Parjaay*). Because Tagore's seasonal compositions are heavily imbalanced across seasons, we used **back-translation** (`deep-translator` / `GoogleTranslator`) to expand underrepresented classes to **100 unique samples each**, and randomly downsampled *Monsoon* (`বর্ষা`, 115 → 100) for a balanced **600-sample corpus**.
+Original lyrics were sourced from Tagore Web (*Prakriti Parjaay*). Because Tagore's seasonal compositions are heavily imbalanced across classes, **back-translation** (`deep-translator` / `GoogleTranslator`) was applied to expand underrepresented classes to **100 unique samples each**, while *Monsoon* (`বর্ষা`, 115 → 100) was randomly downsampled to construct a balanced **600-sample corpus**.
 
 | Season | Bengali | Balanced Samples | Split (Train / Val / Test) |
 | :--- | :---: | :---: | :---: |
@@ -45,15 +45,15 @@ Original lyrics were sourced from Tagore Web (*Prakriti Parjaay*). Because Tagor
 The **Hybrid BanglaBERT–BiLSTM** architecture combines global contextual embeddings with sequential modeling to capture both thematic metaphors and local rhythmic patterns in poetic Bangla text:
 
 1. **Encoder:** `sagorsarker/bangla-bert-base` (768-dimensional contextual embeddings)
-2. **Sequence Layer:** Bidirectional LSTM (`hidden_size=256`, producing 512-dimensional concatenated forward/backward states)
+2. **Sequence Layer:** Bidirectional LSTM (`hidden_size=256`, yielding 512-dimensional concatenated forward and backward hidden states)
 3. **Regularization:** Dropout (`0.4`)
-4. **Classifier:** Fully connected Linear layer (`512 → 6`) with Softmax for class probabilities and confidence scoring
+4. **Classifier:** Fully connected linear layer (`512 → 6`) followed by Softmax for class probability estimation and confidence scoring
 
 ### Training Configuration
 - **Max Sequence Length:** `256`
 - **Optimizer:** `AdamW` (`lr = 2e-5`)
 - **Loss Function:** `CrossEntropyLoss`
-- **Batch Size:** `8` (notebook)
+- **Batch Size:** `8` (notebook configuration)
 - **Early Stopping:** `patience = 3` (triggered at Epoch 8)
 - **Hardware:** NVIDIA T4 GPU (Google Colab)
 
@@ -61,7 +61,7 @@ The **Hybrid BanglaBERT–BiLSTM** architecture combines global contextual embed
 
 ## Results
 
-Evaluated on the unseen **90-sample test set** (15 per season):
+Performance was evaluated on the unseen **90-sample test set** (15 samples per season):
 
 - **Train Accuracy:** `100.00%`
 - **Validation Accuracy:** `90.00%`
@@ -78,17 +78,17 @@ Evaluated on the unseen **90-sample test set** (15 per season):
 | বসন্ত (Spring) | 0.88 | 1.00 | 0.94 | 15 |
 | **Weighted Avg** | **0.93** | **0.93** | **0.93** | **90** |
 
-*Note: Most minor misclassifications occurred between Autumn (শরৎ) and Spring (বসন্ত), which share poetic imagery such as blooming flowers (`বিকাশ`) and gentle breezes (`মলয়`).*
+*Note: Minor misclassifications occurred primarily between Autumn (শরৎ) and Spring (বসন্ত), which share poetic imagery such as blooming flowers (`বিকাশ`) and gentle breezes (`মলয়`).*
 
 ---
 
 ## How to Run
 
-1. Open `RABINDRA_SANGEET_HYBRID_BERT.ipynb` in **Google Colab** (recommended: T4 GPU runtime).
-2. Install dependencies:
-   ```bash
-   pip install torch transformers scikit-learn pandas openpyxl deep-translator matplotlib seaborn
-   ```
+1. `RABINDRA_SANGEET_HYBRID_BERT.ipynb` can be opened in **Google Colab** (a T4 GPU runtime is recommended).
+2. Required dependencies are installed via the following command:
+
+```bash
+pip install torch transformers scikit-learn pandas openpyxl deep-translator matplotlib seaborn
    ## Citation
 
 If you use this code or dataset in your research, please cite:
