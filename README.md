@@ -88,3 +88,12 @@ Evaluated on the unseen **90-sample test set** (15 per season):
 2. Install dependencies:
    ```bash
    pip install torch transformers scikit-learn pandas openpyxl deep-translator matplotlib seaborn
+   If you use this code or dataset in your research, please cite:
+   @inproceedings{chatterjee2026prakriti,
+  title     = {Prakriti Pulse: Seasonal Classification of Rabindra Sangeet Lyrics using Hybrid BERT Architecture},
+  author    = {Chatterjee, Meghna and Ghosh, Ahona and Sarkar, Rangon and Srivastava, Tejashri Chate and Saha, Nitu and Roy, Siddhartha and Das, Suchanda Chatterjee and Das, Sayantani},
+  booktitle = {2026 International Conference on Computing, Intelligence, and Applications (CIACON)},
+  year      = {2026},
+  publisher = {IEEE},
+  doi       = {10.1109/CIACON70148.2026.11689178}
+}
