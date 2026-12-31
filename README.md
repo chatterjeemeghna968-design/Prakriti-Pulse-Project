@@ -9,7 +9,7 @@
 **Prakriti Pulse** is a deep learning framework designed to classify Rabindranath Tagore's *Prakriti Parjaay* (Nature Phase) lyrics into the six traditional Bengali seasons: **গ্রীষ্ম (Summer)**, **বর্ষা (Monsoon)**, **শরৎ (Autumn)**, **হেমন্ত (Late Autumn)**, **শীত (Winter)**, and **বসন্ত (Spring)**.
 
 Published in the *2026 International Conference on Computing, Intelligence, and Applications (CIACON)*  
-**DOI:** `10.1109/CIACON70148.2026.11689178`
+**DOI:** [10.1109/CIACON70148.2026.11689178](https://doi.org/10.1109/CIACON70148.2026.11689178)
 
 ---
 
@@ -89,6 +89,7 @@ Performance was evaluated on the unseen **90-sample test set** (15 samples per s
 
 ```bash
 pip install torch transformers scikit-learn pandas openpyxl deep-translator matplotlib seaborn
+```
    ## Citation
 
 If you use this code or dataset in your research, please cite:
